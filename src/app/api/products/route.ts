@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { products } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]/route";
 import { users } from "@/lib/db/schema";
@@ -27,6 +27,11 @@ function syncRegionalPrices(
       return [key, normalizedValue];
     }),
   );
+}
+
+// Postgres foreign_key_violation. Drizzle wraps the driver error in `cause`.
+function isForeignKeyViolation(error: any) {
+  return (error?.code ?? error?.cause?.code) === "23503";
 }
 
 async function checkAdmin() {
@@ -195,7 +200,23 @@ export async function DELETE(req: Request) {
             return NextResponse.json({ error: "Missing ID" }, { status: 400 });
         }
 
-        await db.delete(products).where(eq(products.id, Number(id)));
+        const productId = Number(id);
+
+        try {
+            await db.delete(products).where(eq(products.id, productId));
+        } catch (error) {
+            if (!isForeignKeyViolation(error)) throw error;
+
+            // The product appears in past orders, so the row has to stay.
+            // Deactivate it instead, and free its slug so it can be reused.
+            await db
+                .update(products)
+                .set({
+                    active: false,
+                    slug: sql`${products.slug} || ${`-deleted-${productId}`}`,
+                })
+                .where(eq(products.id, productId));
+        }
 
         return NextResponse.json({ success: true });
     } catch (error) {

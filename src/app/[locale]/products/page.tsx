@@ -1,7 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { db } from "@/lib/db";
-import { products, categories } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { isVisibleProduct } from "@/lib/db/queries";
 import ProductCard from "@/components/ui/ProductCard";
 import { Link } from "@/i18n/routing";
 import { getLocalized, formatCurrency, getRegionalPrice } from "@/lib/utils";
@@ -13,7 +12,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
     const t = await getTranslations({ locale, namespace: 'Navbar' });
 
     const allProducts = await db.query.products.findMany({
-        where: eq(products.active, true),
+        where: isVisibleProduct(),
         with: {
             category: true
         }

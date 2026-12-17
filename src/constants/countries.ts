@@ -8,14 +8,6 @@ export const COUNTRIES = [
     phoneCode: "+56",
   },
   {
-    code: "PY",
-    name: "Paraguay",
-    locale: "es-PY",
-    flag: "🇵🇾",
-    currency: "PYG",
-    phoneCode: "+595",
-  },
-  {
     code: "BO",
     name: "Bolivia",
     locale: "es-BO",

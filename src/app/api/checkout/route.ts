@@ -4,7 +4,8 @@ import { orders, orderItems, users, products } from "@/lib/db/schema";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]/route";
 import { sendOrderNotification } from "@/lib/email";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
+import { isVisibleProduct } from "@/lib/db/queries";
 import { getCurrencyForLocale } from "@/lib/utils";
 
 export async function POST(req: Request) {
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
         // 2. Validate Products & IDs — fetch name and sku for the email
         const productIds = normalizedItems.map((item: any) => item.id);
         const validProducts = await db.query.products.findMany({
-          where: inArray(products.id, productIds),
+          where: and(inArray(products.id, productIds), isVisibleProduct()),
           columns: { id: true, price: true, name: true, sku: true },
         });
 

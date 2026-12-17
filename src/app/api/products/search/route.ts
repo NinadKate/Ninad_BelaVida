@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { products } from "@/lib/db/schema";
-import { sql } from "drizzle-orm";
+import { and, sql } from "drizzle-orm";
+import { isVisibleProduct } from "@/lib/db/queries";
 
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
@@ -17,7 +18,7 @@ export async function GET(req: Request) {
         // For simplicity with JSONB in Drizzle/Postgres without complex text search setup:
         // casting to text and doing ILIKE is a quick way for MVP.
         const searchResults = await db.query.products.findMany({
-            where: (products, { sql }) => sql`CAST(${products.name} AS TEXT) ILIKE ${`%${query}%`} AND ${products.active} = true`,
+            where: and(sql`CAST(${products.name} AS TEXT) ILIKE ${`%${query}%`}`, isVisibleProduct()),
             limit: 10,
             with: {
                 category: true

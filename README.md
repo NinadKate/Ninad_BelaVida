@@ -30,6 +30,5 @@ The platform supports 7 locales:
 - `en` (English)
 - `es-CL` (Chile)
 - `es-PE` (Peru)
-- `es-PY` (Paraguay)
 - `es-BO` (Bolivia)
 - `es-AR` (Argentina)

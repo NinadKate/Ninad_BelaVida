@@ -28,9 +28,6 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { key: "catalog", href: "/products" },
   { key: "atopic", slug: "piel-atopica" },
-  { key: "corporal", slug: "corporal" },
-  { key: "facial", slug: "facial" },
-  { key: "solar", slug: "solar" },
 ];
 
 export default function Header() {

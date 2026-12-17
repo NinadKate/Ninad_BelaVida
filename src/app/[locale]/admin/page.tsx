@@ -62,6 +62,8 @@ export default async function AdminDashboard({
   const allProducts =
     currentTab === "products"
       ? await db.query.products.findMany({
+          // Inactive = deleted by an admin but kept for order history.
+          where: eq(products.active, true),
           orderBy: [desc(products.created_at)],
         })
       : [];

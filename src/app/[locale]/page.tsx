@@ -29,9 +29,6 @@ export default async function Home({
     "piel-atopica": "from-red-500 via-red-400 to-pink-300",
     "aloe-vera": "from-green-600 via-green-400 to-lime-300",
     avena: "from-amber-600 via-amber-400 to-yellow-300",
-    "black-cumin": "from-purple-600 via-purple-400 to-indigo-300",
-    "exosome-pdrn": "from-violet-600 via-violet-400 to-purple-300",
-    "hyper-cica": "from-cyan-500 via-blue-400 to-indigo-400",
   };
 
   return (
@@ -68,7 +65,7 @@ export default async function Home({
             </p>
             <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center md:justify-start">
               <Link
-                href="/products/solar"
+                href="/products"
                 className="btn-premium brand-gradient-bg text-white hover:opacity-90 shadow-lg shadow-blue-500/20 text-center dark:shadow-white/20"
               >
                 {t("discover")}

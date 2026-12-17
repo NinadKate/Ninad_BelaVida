@@ -29,13 +29,6 @@
         }
       },
       {
-        "slug": "black-cumin",
-        "name": {
-          "es": "Línea Black Cumin",
-          "en": "Black Cumin Line"
-        }
-      },
-      {
         "slug": "solar",
         "name": {
           "es": "Línea Solar",
@@ -54,20 +47,6 @@
         "name": {
           "es": "Línea Corporal",
           "en": "Body Line"
-        }
-      },
-      {
-        "slug": "exosome-pdrn",
-        "name": {
-          "es": "Línea EXOSOME PDRN",
-          "en": "EXOSOME PDRN Line"
-        }
-      },
-      {
-        "slug": "hyper-cica",
-        "name": {
-          "es": "Línea Hyper CICA",
-          "en": "Hyper CICA Line"
         }
       },
       {
@@ -251,19 +230,6 @@
             "description": {
                 "es": "Loción suave de avena para pieles delicadas.",
                 "en": "Gentle oat lotion for delicate skin."
-            }
-        },
-        {
-            "categorySlug": "black-cumin",
-            "slug": "black-cumin-pudding-gel-cream",
-            "price": 25000,
-            "name": {
-                "es": "BLACK Cumin NDA Pudding Gel Cream",
-                "en": "BLACK Cumin NDA Pudding Gel Cream"
-            },
-            "description": {
-                "es": "Gel crema innovador con comino negro.",
-                "en": "Innovative gel cream with black cumin."
             }
         }
     ]

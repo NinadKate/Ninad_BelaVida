@@ -35,9 +35,6 @@ export default function Footer() {
           <div>
             <h4 className="font-bold text-sm uppercase tracking-widest mb-6">{t("products")}</h4>
             <ul className="space-y-4 text-sm text-neutral-400">
-              <li><Link href="/products/solar" className="hover:text-white transition-colors">{tNav("solar")}</Link></li>
-              <li><Link href="/products/facial" className="hover:text-white transition-colors">{tNav("facial")}</Link></li>
-              <li><Link href="/products/corporal" className="hover:text-white transition-colors">{tNav("corporal")}</Link></li>
               <li><Link href="/products/piel-atopica" className="hover:text-white transition-colors">{tNav("atopic")}</Link></li>
             </ul>
           </div>
