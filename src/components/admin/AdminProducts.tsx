@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { formatCurrency, getRegionalPrice } from "@/lib/utils";
+import { formatCurrency, getLocalized, getRegionalPrice } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import ProductForm from "./ProductForm";
 import { useRouter } from "@/i18n/routing";
@@ -86,10 +86,10 @@ export default function AdminProducts({
                     #{product.id}
                   </td>
                   <td className="p-4 text-sm font-bold text-neutral-dark dark:text-neutral-200">
-                    {product.name[locale] || product.name["es-CL"]}
+                    {getLocalized(product.name, locale)}
                   </td>
                   <td className="p-4 text-sm text-neutral-600 dark:text-neutral-400">
-                    {cat?.name[locale] || cat?.name["es-CL"] || "-"}
+                    {getLocalized(cat?.name, locale) || "-"}
                   </td>
                   <td
                     className="p-4 text-sm font-bold text-neutral-dark dark:text-neutral-200"

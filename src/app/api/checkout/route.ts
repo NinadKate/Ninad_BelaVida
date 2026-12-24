@@ -6,7 +6,7 @@ import { authOptions } from "../auth/[...nextauth]/route";
 import { sendOrderNotification } from "@/lib/email";
 import { and, eq, inArray } from "drizzle-orm";
 import { isVisibleProduct } from "@/lib/db/queries";
-import { getCurrencyForLocale } from "@/lib/utils";
+import { getCurrencyForLocale, getRegionalPrice } from "@/lib/utils";
 
 export async function POST(req: Request) {
     try {
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
         const productIds = normalizedItems.map((item: any) => item.id);
         const validProducts = await db.query.products.findMany({
           where: and(inArray(products.id, productIds), isVisibleProduct()),
-          columns: { id: true, price: true, name: true, sku: true },
+          columns: { id: true, price: true, prices: true, name: true, sku: true },
         });
 
         const validIds = new Set(validProducts.map((p: any) => p.id));
@@ -91,14 +91,15 @@ export async function POST(req: Request) {
 
         // Build a map for quick lookup
         const productMap = new Map(validProducts.map((p: any) => [p.id, p]));
-        const validProductLookup = new Map(
-          validProducts.map((p: any) => [p.id, p]),
+        // Charge the same regional price the storefront shows (prices[CLP] etc.),
+        // not the base price, which is in a different currency.
+        const orderLocale = locale || "es-CL";
+        const unitPriceFor = (id: number) =>
+          getRegionalPrice(productMap.get(id) as any, orderLocale).amount;
+        const serverTotal = validItems.reduce(
+          (sum: number, item: any) => sum + unitPriceFor(item.id) * item.quantity,
+          0,
         );
-        const serverTotal = validItems.reduce((sum: number, item: any) => {
-          const product = validProductLookup.get(item.id) as any;
-          const unitPrice = Number(product?.price ?? item.price ?? 0);
-          return sum + unitPrice * item.quantity;
-        }, 0);
 
         // 3. Create Order
         console.log("Creating Order for User:", userId);
@@ -125,9 +126,7 @@ export async function POST(req: Request) {
             orderId: newOrder.id,
             productId: item.id,
             quantity: item.quantity,
-            price: Number(
-              validProductLookup.get(item.id)?.price ?? item.price,
-            ).toString(),
+            price: unitPriceFor(item.id).toString(),
           });
         }
 
@@ -143,7 +142,7 @@ export async function POST(req: Request) {
             name,
             sku: dbProduct?.sku || undefined,
             quantity: item.quantity,
-            price: Number(validProductLookup.get(item.id)?.price ?? item.price),
+            price: unitPriceFor(item.id),
             currency: getCurrencyForLocale(locale || "es-CL"),
           };
         });

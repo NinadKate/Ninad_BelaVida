@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchStore } from "@/lib/store/search";
 import { X, Search as SearchIcon, Loader2 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { formatCurrency, getLocalized, getCurrencyForLocale } from "@/lib/utils";
+import { formatCurrency, getLocalized, getRegionalPrice } from "@/lib/utils";
 import { useLocale } from "next-intl";
 
 export default function SearchModal() {
@@ -102,7 +102,9 @@ export default function SearchModal() {
           <div className="flex-1 overflow-y-auto p-3 sm:p-4">
             {results.length > 0 ? (
               <div className="grid grid-cols-1 gap-2">
-                {results.map((product) => (
+                {results.map((product) => {
+                  const regionalPrice = getRegionalPrice(product, locale);
+                  return (
                   <Link
                     key={product.id}
                     href={`/products/${product.category.slug}/${product.slug}`}
@@ -126,13 +128,14 @@ export default function SearchModal() {
                     </div>
                     <div className="font-bold text-sm sm:text-base text-neutral-dark font-heading shrink-0">
                       {formatCurrency(
-                        product.price,
-                        getCurrencyForLocale(locale),
+                        regionalPrice.amount,
+                        regionalPrice.currency,
                         locale,
                       )}
                     </div>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             ) : query.length >= 2 && !loading ? (
               <div className="text-center py-10 text-neutral-400">
